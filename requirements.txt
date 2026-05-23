@@ -1,0 +1,9 @@
+runpod
+paddlepaddle-gpu
+paddleocr>=2.7.0
+numpy
+Pillow
+opencv-python-headless
+requests
+pdf2image
+pymupdf
