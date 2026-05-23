@@ -1,0 +1,68 @@
+{
+  "title": "Runpod PaddleOCR (Multilingual · Tables · Layout)",
+  "description": "Serverless OCR powered by PaddleOCR + PP-Structure. Excels at Asian scripts (Chinese, Japanese, Korean), Arabic-script languages (Persian/Farsi, Arabic, Urdu), and structured documents (tables, layout, key-value).",
+  "type": "serverless",
+  "category": "language",
+  "iconUrl": "https://example.com/icon.png",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 25,
+    "presets": [
+      {
+        "name": "English Fast",
+        "defaults": {
+          "PADDLE_LANGS": "en",
+          "PADDLE_USE_GPU": "true"
+        }
+      },
+      {
+        "name": "Multilingual (en + ch + ar + fa)",
+        "defaults": {
+          "PADDLE_LANGS": "en,ch,arabic,fa",
+          "PADDLE_USE_GPU": "true"
+        }
+      },
+      {
+        "name": "Persian (fa)",
+        "defaults": {
+          "PADDLE_LANGS": "fa",
+          "PADDLE_USE_GPU": "true"
+        }
+      },
+      {
+        "name": "PP-Structure (Layout)",
+        "defaults": {
+          "PADDLE_LANGS": "en",
+          "PADDLE_USE_GPU": "true"
+        }
+      },
+      {
+        "name": "Tables (HTML extraction)",
+        "defaults": {
+          "PADDLE_LANGS": "en",
+          "PADDLE_USE_GPU": "true"
+        }
+      }
+    ],
+    "env": [
+      {
+        "key": "PADDLE_LANGS",
+        "input": {
+          "name": "Default languages",
+          "type": "string",
+          "description": "Comma-separated PaddleOCR language codes (e.g. 'en,fa,arabic,ch'). One OCR engine is cached per language and results are merged when multiple are requested.",
+          "default": "en"
+        }
+      },
+      {
+        "key": "PADDLE_USE_GPU",
+        "input": {
+          "name": "Use GPU",
+          "type": "string",
+          "description": "Whether to enable GPU inference by default. Caller can still override via the 'use_gpu' request field.",
+          "default": "true"
+        }
+      }
+    ]
+  }
+}

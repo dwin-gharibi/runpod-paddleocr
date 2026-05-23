@@ -1,0 +1,129 @@
+{
+  "tests": [
+    {
+      "name": "ocr_english_image",
+      "input": {
+        "images": [
+          {"type": "url", "data": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Sample_text.png/640px-Sample_text.png"}
+        ],
+        "languages": ["en"],
+        "use_gpu": true,
+        "tasks": ["ocr"]
+      },
+      "timeout": 120000
+    },
+    {
+      "name": "ocr_multilingual_en_ar_fa",
+      "input": {
+        "images": [
+          {"type": "url", "data": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Persian_script_sample.png/640px-Persian_script_sample.png"}
+        ],
+        "languages": ["en", "arabic", "fa"],
+        "use_gpu": true,
+        "tasks": ["ocr", "text_only"]
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "ocr_persian_only",
+      "input": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Persian_script_sample.png/640px-Persian_script_sample.png",
+        "languages": ["fa"],
+        "use_gpu": true,
+        "tasks": ["ocr", "annotate"],
+        "annotate_text": true
+      },
+      "timeout": 150000
+    },
+    {
+      "name": "structure_layout_paper_page",
+      "input": {
+        "images": [
+          {"type": "url", "data": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/release/2.7/ppstructure/docs/table/1.png"}
+        ],
+        "languages": ["en"],
+        "use_gpu": true,
+        "tasks": ["structure"]
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "table_html_extraction",
+      "input": {
+        "images": [
+          {"type": "url", "data": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/release/2.7/ppstructure/docs/table/table.jpg"}
+        ],
+        "languages": ["en"],
+        "use_gpu": true,
+        "tasks": ["table"]
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "annotate_and_crops",
+      "input": {
+        "images": [
+          {"type": "url", "data": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Sample_text.png/640px-Sample_text.png"}
+        ],
+        "languages": ["en"],
+        "use_gpu": true,
+        "tasks": ["ocr", "annotate", "crops"]
+      },
+      "timeout": 150000
+    },
+    {
+      "name": "batch_three_images",
+      "input": {
+        "image_urls": [
+          "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Sample_text.png/640px-Sample_text.png",
+          "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Persian_script_sample.png/640px-Persian_script_sample.png",
+          "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Chinese_character_test.png/640px-Chinese_character_test.png"
+        ],
+        "languages": ["en", "fa", "ch"],
+        "use_gpu": true,
+        "tasks": ["ocr"]
+      },
+      "timeout": 300000
+    },
+    {
+      "name": "pdf_input_first_page",
+      "input": {
+        "pdf_url": "https://arxiv.org/pdf/2210.05391.pdf",
+        "languages": ["en"],
+        "use_gpu": true,
+        "tasks": ["ocr", "text_only"],
+        "page_limit": 1,
+        "dpi": 150
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "kv_extraction",
+      "input": {
+        "image_url": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/release/2.7/ppstructure/docs/kie/result_ser/zh_val_42_ser.jpg",
+        "languages": ["en"],
+        "use_gpu": true,
+        "tasks": ["kv"]
+      },
+      "timeout": 240000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA GeForce RTX 4090",
+    "gpuCount": 1,
+    "env": [
+      {"key": "PADDLE_LANGS", "value": "en"},
+      {"key": "PADDLE_USE_GPU", "value": "true"}
+    ],
+    "allowedCudaVersions": [
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4",
+      "12.3",
+      "12.2",
+      "12.1",
+      "12.0"
+    ]
+  }
+}
